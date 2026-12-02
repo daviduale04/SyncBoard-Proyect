@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "syncboard-proyect",
   "version": "1.0.0",
   "description": "Lienzo colaborativo en tiempo real con Node.js, WebSockets, RxJS y arquitectura FCIS",
