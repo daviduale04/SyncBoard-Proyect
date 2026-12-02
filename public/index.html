@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncBoard · Lienzo Colaborativo UPSE</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; }
+    header { background: #1e293b; padding: 10px 14px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid #334155; flex-wrap: wrap; }
+    input, select, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.85rem; }
+    button { background: #2563eb; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #334155; }
+    button.danger { background: #dc2626; }
+    .divider { width: 1px; height: 24px; background: #475569; margin: 0 4px; }
+    .status { margin-left: auto; font-size: 0.8rem; padding: 4px 10px; border-radius: 99px; background: #334155; }
+    .status.online { background: #15803d; }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    #board { position: relative; flex: 1; background: #0b1120; overflow: hidden; }
+    #drawCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    .note { position: absolute; width: 175px; min-height: 95px; padding: 9px; border-radius: 8px; color: #0f172a; box-shadow: 0 6px 16px rgba(0,0,0,0.45); cursor: grab; user-select: none; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; }
+    .note-header { display: flex; justify-content: space-between; font-size: 0.68rem; opacity: 0.8; margin-bottom: 5px; }
+    .note-body { font-weight: 600; font-size: 0.88rem; word-break: break-word; }
+    .note-actions { display: flex; gap: 4px; margin-top: 8px; }
+    .note-actions button { padding: 2px 6px; font-size: 0.68rem; background: rgba(0,0,0,0.2); color: #000; }
+    .cursor { position: absolute; pointer-events: none; transition: transform 0.05s linear; z-index: 50; }
+    .cursor-tag { padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; color: #fff; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    aside { width: 270px; background: #1e293b; border-left: 1px solid #334155; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .panel-box { background: #0f172a; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
+    h3 { margin: 0 0 8px 0; font-size: 0.85rem; color: #94a3b8; }
+    ul { margin: 0; padding-left: 16px; font-size: 0.78rem; }
+    li { margin-bottom: 4px; }
+    #toast { position: fixed; bottom: 16px; left: 16px; background: #b91c1c; padding: 10px 14px; border-radius: 8px; display: none; z-index: 100; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>SyncBoard</strong>
+    <input id="roomInput" placeholder="Sala" value="UPSE01" style="width: 90px;" />
+    <input id="userInput" placeholder="Tu nombre" style="width: 125px;" />
+    <button id="joinBtn">Unirse</button>
+
+    <div class="divider"></div>
+    <input id="noteText" placeholder="Nueva nota..." style="width: 150px;" />
+    <select id="noteColor">
+      <option value="#fef08a">Amarillo</option>
+      <option value="#bae6fd">Celeste</option>
+      <option value="#bbf7d0">Verde</option>
+      <option value="#fbcfe8">Rosa</option>
+    </select>
+    <button id="addNoteBtn">+ Nota</button>
+
+    <div class="divider"></div>
+    <label style="font-size:0.8rem;">Pincel:</label>
+    <input type="color" id="brushColor" value="#38bdf8" style="padding:1px; width:34px; height:30px;" />
+    <button id="clearCanvasBtn" class="secondary">Limpiar trazos</button>
+
+    <span id="connStatus" class="status">Desconectado</span>
+  </header>
+
+  <div class="workspace">
+    <div id="board">
+      <canvas id="drawCanvas"></canvas>
+    </div>
+    <aside>
+      <div class="panel-box">
+        <h3>Participantes (<span id="roomVersion">v0</span>)</h3>
+        <ul id="usersList"></ul>
+      </div>
+      <div class="panel-box" style="flex: 1;">
+        <h3>Historial de Auditoría</h3>
+        <ul id="historyList"></ul>
+      </div>
+    </aside>
+  </div>
+  <div id="toast"></div>
+
+  <script type="module" src="./client.js"></script>
+</body>
+</html>
