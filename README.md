@@ -3,19 +3,11 @@
 Aplicación web colaborativa en tiempo real desarrollada para la asignatura de **Programación Funcional** (Unidad 4 · Reto Integrador) en la Universidad Estatal Península de Santa Elena (UPSE). Permite que múltiples participantes ingresen a salas aisladas mediante código de acceso y colaboren simultáneamente sobre un lienzo híbrido (trazos libres en **HTML5 Canvas API** y notas adhesivas arrastrables) sin recargar la página.
 
 ## Integrantes
-<<<<<<< HEAD
-* **César David Guale Neira** (`daviduale04`) — Servidor HTTP/WebSocket en Node.js, pipeline reactivo con RxJS, despliegue y exposición mediante túnel HTTPS/WSS.
-* **Joseph** (`josephperero15-ui`) — Núcleo funcional puro e inmutable, política de resolución de conflictos, interfaz web con Canvas API y pruebas automatizadas en Vitest.
-
-## Video Demostrativo
-* **Enlace al video (3–5 min):** `[PEGAR AQUÍ EL ENLACE DE YOUTUBE NO LISTADO O GOOGLE DRIVE]`
-=======
 * **David Guale** (`daviduale04`) — Servidor HTTP/WebSocket en Node.js, pipeline reactivo con RxJS, despliegue y exposición mediante túnel HTTPS/WSS.
 * **Joseph Perero** (`josephperero15-ui`) — Núcleo funcional puro e inmutable, política de resolución de conflictos, interfaz web con Canvas API y pruebas automatizadas en Vitest.
 
 ## Video Demostrativo
-* **Enlace al video (3–5 min):** `---`
->>>>>>> f69c931 (docs: agregar README completo con manual de uso, requisitos e integrantes)
+* **Enlace al video (3–5 min):** `[PEGAR AQUÍ EL ENLACE DE YOUTUBE NO LISTADO O GOOGLE DRIVE]`
 
 ---
 
@@ -36,8 +28,4 @@ Pipeline Reactivo · RxJS (src/shell/reactiveHub.js)
        │
        ▼
 Functional Core (src/core/boardCore.js)
-<<<<<<< HEAD
        └── Funciones puras, estado inmutable (Object.freeze) y reglas de dominio
-=======
-       └── Funciones puras, estado inmutable (Object.freeze) y reglas de dominio
->>>>>>> f69c931 (docs: agregar README completo con manual de uso, requisitos e integrantes)
