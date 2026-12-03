@@ -7,7 +7,7 @@ Aplicación web colaborativa en tiempo real desarrollada para la asignatura de *
 * **Joseph Perero** (`josephperero15-ui`) — Núcleo funcional puro e inmutable, política de resolución de conflictos, interfaz web con Canvas API y pruebas automatizadas en Vitest.
 
 ## Video Demostrativo
-* **Enlace al video (3–5 min):** `[PEGAR AQUÍ EL ENLACE DE YOUTUBE NO LISTADO O GOOGLE DRIVE]`
+* **Enlace al video (3–5 min):** `https://youtu.be/Ok5DKqwwDGE`
 
 ---
 
