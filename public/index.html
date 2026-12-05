@@ -6,76 +6,114 @@
   <title>SyncBoard · Lienzo Colaborativo UPSE</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; }
-    header { background: #1e293b; padding: 10px 14px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid #334155; flex-wrap: wrap; }
-    input, select, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.85rem; }
-    button { background: #2563eb; border: none; cursor: pointer; font-weight: 600; }
-    button:hover { background: #1d4ed8; }
-    button.secondary { background: #334155; }
-    button.danger { background: #dc2626; }
-    .divider { width: 1px; height: 24px; background: #475569; margin: 0 4px; }
-    .status { margin-left: auto; font-size: 0.8rem; padding: 4px 10px; border-radius: 99px; background: #334155; }
-    .status.online { background: #15803d; }
+    body { margin: 0; background: #090d16; color: #f8fafc; height: 100vh; overflow: hidden; }
+    #joinScreen { display: flex; justify-content: center; align-items: center; height: 100vh; background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%); padding: 20px; }
+    .join-card { background: #131c31; border: 1px solid #2a3954; border-radius: 16px; padding: 36px 32px; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); text-align: center; }
+    .brand-badge { display: inline-block; background: rgba(37,99,235,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; }
+    .join-card h1 { margin: 0 0 8px; font-size: 1.75rem; color: #fff; }
+    .join-card p { margin: 0 0 24px; color: #94a3b8; font-size: 0.9rem; }
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    .join-card input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0b1120; color: #fff; font-size: 0.95rem; }
+    #joinBtn { width: 100%; padding: 13px; margin-top: 8px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 1rem; font-weight: 600; border: none; cursor: pointer; }
+    #joinBtn:hover { background: #1d4ed8; }
+    #appScreen { display: none; flex-direction: column; height: 100vh; }
+    header { background: #131c31; padding: 10px 18px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #2a3954; flex-wrap: wrap; }
+    .room-pill { background: #1e293b; border: 1px solid #334155; color: #60a5fa; padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    header input, header select, header button { padding: 7px 12px; border-radius: 8px; border: 1px solid #334155; background: #0b1120; color: #fff; font-size: 0.85rem; }
+    header button { background: #2563eb; border: none; cursor: pointer; font-weight: 600; }
+    header button.secondary { background: #27354f; border: 1px solid #3b4d6e; }
+    .divider { width: 1px; height: 26px; background: #2a3954; margin: 0 4px; }
+    .right-controls { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .status { font-size: 0.78rem; font-weight: 600; padding: 5px 12px; border-radius: 99px; background: #334155; }
+    .status.online { background: rgba(21,128,61,0.25); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
     .workspace { display: flex; flex: 1; overflow: hidden; }
-    #board { position: relative; flex: 1; background: #0b1120; overflow: hidden; }
+    #board { position: relative; flex: 1; background-color: #0b1120; background-image: radial-gradient(#1e293b 1.5px, transparent 1.5px); background-size: 24px 24px; overflow: hidden; }
     #drawCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
-    .note { position: absolute; width: 175px; min-height: 95px; padding: 9px; border-radius: 8px; color: #0f172a; box-shadow: 0 6px 16px rgba(0,0,0,0.45); cursor: grab; user-select: none; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; }
-    .note-header { display: flex; justify-content: space-between; font-size: 0.68rem; opacity: 0.8; margin-bottom: 5px; }
-    .note-body { font-weight: 600; font-size: 0.88rem; word-break: break-word; }
-    .note-actions { display: flex; gap: 4px; margin-top: 8px; }
-    .note-actions button { padding: 2px 6px; font-size: 0.68rem; background: rgba(0,0,0,0.2); color: #000; }
+    .note { position: absolute; width: 185px; min-height: 105px; padding: 11px; border-radius: 10px; color: #0f172a; box-shadow: 0 10px 25px rgba(0,0,0,0.5); cursor: grab; user-select: none; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; }
+    .note-header { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 600; opacity: 0.75; margin-bottom: 6px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 4px; }
+    .note-body { font-weight: 600; font-size: 0.9rem; word-break: break-word; }
+    .note-actions { display: flex; gap: 5px; margin-top: 10px; justify-content: flex-end; }
+    .note-actions button { padding: 3px 8px; font-size: 0.7rem; border-radius: 5px; background: rgba(0,0,0,0.15); color: #0f172a; border: none; cursor: pointer; font-weight: 600; }
     .cursor { position: absolute; pointer-events: none; transition: transform 0.05s linear; z-index: 50; }
-    .cursor-tag { padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; color: #fff; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
-    aside { width: 270px; background: #1e293b; border-left: 1px solid #334155; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
-    .panel-box { background: #0f172a; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
-    h3 { margin: 0 0 8px 0; font-size: 0.85rem; color: #94a3b8; }
-    ul { margin: 0; padding-left: 16px; font-size: 0.78rem; }
-    li { margin-bottom: 4px; }
-    #toast { position: fixed; bottom: 16px; left: 16px; background: #b91c1c; padding: 10px 14px; border-radius: 8px; display: none; z-index: 100; font-size: 0.85rem; }
+    .cursor-tag { padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; color: #fff; white-space: nowrap; }
+    aside { width: 290px; background: #131c31; border-left: 1px solid #2a3954; padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .panel-box { background: #0b1120; padding: 12px; border-radius: 10px; border: 1px solid #2a3954; }
+    h3 { margin: 0 0 10px; font-size: 0.82rem; text-transform: uppercase; color: #94a3b8; }
+    ul { margin: 0; padding-left: 16px; font-size: 0.8rem; color: #cbd5e1; }
+    li { margin-bottom: 6px; }
+    #toast { position: fixed; bottom: 20px; left: 20px; background: #dc2626; color: #fff; padding: 12px 16px; border-radius: 10px; display: none; z-index: 100; font-size: 0.85rem; }
   </style>
 </head>
 <body>
-  <header>
-    <strong>SyncBoard</strong>
-    <input id="roomInput" placeholder="Sala" value="UPSE01" style="width: 90px;" />
-    <input id="userInput" placeholder="Tu nombre" style="width: 125px;" />
-    <button id="joinBtn">Unirse</button>
-
-    <div class="divider"></div>
-    <input id="noteText" placeholder="Nueva nota..." style="width: 150px;" />
-    <select id="noteColor">
-      <option value="#fef08a">Amarillo</option>
-      <option value="#bae6fd">Celeste</option>
-      <option value="#bbf7d0">Verde</option>
-      <option value="#fbcfe8">Rosa</option>
-    </select>
-    <button id="addNoteBtn">+ Nota</button>
-
-    <div class="divider"></div>
-    <label style="font-size:0.8rem;">Pincel:</label>
-    <input type="color" id="brushColor" value="#38bdf8" style="padding:1px; width:34px; height:30px;" />
-    <button id="clearCanvasBtn" class="secondary">Limpiar trazos</button>
-
-    <span id="connStatus" class="status">Desconectado</span>
-  </header>
-
-  <div class="workspace">
-    <div id="board">
-      <canvas id="drawCanvas"></canvas>
+  <section id="joinScreen">
+    <div class="join-card">
+      <span class="brand-badge">UPSE · COLABORACIÓN EN VIVO</span>
+      <h1>SyncBoard</h1>
+      <p>Ingresa el código de la sala y tu nombre para empezar.</p>
+      <div class="form-group">
+        <label>Código de Sala</label>
+        <input id="roomInput" value="UPSE01" />
+      </div>
+      <div class="form-group">
+        <label>Tu Nombre</label>
+        <input id="userInput" placeholder="Ej: Joseph" autocomplete="off" />
+      </div>
+      <button id="joinBtn">Unirse a la Pizarra →</button>
     </div>
-    <aside>
-      <div class="panel-box">
-        <h3>Participantes (<span id="roomVersion">v0</span>)</h3>
-        <ul id="usersList"></ul>
-      </div>
-      <div class="panel-box" style="flex: 1;">
-        <h3>Historial de Auditoría</h3>
-        <ul id="historyList"></ul>
-      </div>
-    </aside>
-  </div>
-  <div id="toast"></div>
+  </section>
 
+  <section id="appScreen">
+    <header>
+      <strong>SyncBoard</strong>
+      <span id="activeRoomBadge" class="room-pill">Sala: UPSE01</span>
+      <div class="divider"></div>
+      <input id="noteText" placeholder="Escribe una nota..." style="width: 180px;" />
+      <select id="noteColor">
+        <option value="#fef08a">Amarillo</option>
+        <option value="#bae6fd">Celeste</option>
+        <option value="#bbf7d0">Verde</option>
+        <option value="#fbcfe8">Rosa</option>
+      </select>
+      <button id="addNoteBtn">+ Nota</button>
+      <div class="divider"></div>
+      <label style="font-size:0.82rem; color:#cbd5e1;">Pincel:</label>
+      <input type="color" id="brushColor" value="#38bdf8" style="padding:2px; width:36px; height:32px;" />
+      <button id="clearCanvasBtn" class="secondary">Limpiar trazos</button>
+      <div class="right-controls">
+        <span id="connStatus" class="status">Desconectado</span>
+        <button onclick="location.reload()" class="secondary">Salir</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div id="board"><canvas id="drawCanvas"></canvas></div>
+      <aside>
+        <div class="panel-box">
+          <h3>Participantes (<span id="roomVersion">v0</span>)</h3>
+          <ul id="usersList"></ul>
+        </div>
+        <div class="panel-box" style="flex: 1;">
+          <h3>Historial de Auditoría</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <script>
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const room = document.getElementById('roomInput').value.trim();
+      const user = document.getElementById('userInput').value.trim();
+      if (room && user) {
+        document.getElementById('activeRoomBadge').textContent = 'Sala: ' + room;
+        document.getElementById('joinScreen').style.display = 'none';
+        document.getElementById('appScreen').style.display = 'flex';
+        window.dispatchEvent(new Event('resize'));
+      }
+    });
+  </script>
   <script type="module" src="./client.js"></script>
 </body>
 </html>
